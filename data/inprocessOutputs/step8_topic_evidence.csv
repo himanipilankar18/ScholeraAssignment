@@ -1,0 +1,10 @@
+topic,questions,assessments,earned,possible,pct,strength,verdict,class_pct,evidence
+recursion,6,2,2.0,18.0,11.11111111111111,enough,gap,61.85935637663886,Midterm (2 questions); Quiz 5 (4 questions)
+hashing,5,2,2.0,13.0,15.384615384615385,enough,gap,82.12025316455696,Midterm (1 question); Quiz 4 (4 questions)
+stacks and queues,5,2,3.0,16.0,18.75,enough,gap,79.42708333333333,Midterm (2 questions); Quiz 3 (3 questions)
+trees,4,2,6.0,14.0,42.857142857142854,enough,gap,69.3452380952381,Midterm (2 questions); Quiz 3 (2 questions)
+arrays,4,3,6.0,11.0,54.54545454545455,enough,shaky,79.24528301886792,Midterm (1 question); Quiz 1 (2 questions); Quiz 2 (1 question)
+big-o,4,2,6.0,8.0,75.0,enough,solid,83.6734693877551,Quiz 1 (3 questions); Quiz 4 (1 question)
+linked lists,6,2,16.0,18.0,88.88888888888889,enough,solid,79.90654205607477,Midterm (2 questions); Quiz 2 (4 questions)
+heaps,1,1,2.0,2.0,100.0,not enough,can’t tell yet,79.16666666666667,Quiz 5 (1 question)
+sorting,0,0,0.0,0.0,,none yet,can’t tell yet,,–

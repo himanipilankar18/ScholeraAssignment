@@ -1,0 +1,16 @@
+student_id,name,section,level,grade,reasons,weakest_topics,provisional
+s1042,Ravi Adeyemi,B,watch,62.5,grade 62.5 is between 60 and 70,"stacks and queues 44%, recursion 44%, arrays 45%",
+s1041,Sara Ito,B,watch,62.9,grade 62.9 is between 60 and 70,"hashing 31%, recursion 33%",Assignment 3
+s1021,Emma Cohen,A,watch,63.07,grade 63.1 is between 60 and 70,"recursion 28%, hashing 31%, stacks and queues 38%",
+s1045,Layla Vega,C,watch,64.07,grade 64.1 is between 60 and 70,"trees 36%, linked lists 44%",
+s1038,Kofi Martin,B,watch,64.9,grade 64.9 is between 60 and 70,stacks and queues 25%,
+s1008,Yuki Khan,A,watch,68.33,grade 68.3 is between 60 and 70,linked lists 33%,
+s1024,Rosa Owusu,A,watch,69.2,grade 69.2 is between 60 and 70,"arrays 18%, recursion 39%",Assignment 3
+s1010,Daniel Liu,A,needs help,52.3,grade 52.3 is under 60,"linked lists 17%, trees 29%, recursion 33%",
+s1018,Dev Iyer,A,needs help,52.9,grade 52.9 is under 60; midterm 30% is under 50%,"recursion 11%, hashing 15%, stacks and queues 19%",Assignment 3
+s1017,Ama Silva,A,needs help,55.97,grade 56.0 is under 60; midterm 46% is under 50%,"arrays 18%, hashing 31%",
+s1028,Aarav Boateng,B,needs help,59.38,grade 59.4 is under 60,arrays 36%,Midterm
+s1022,Arjun Reid,A,needs help,63.17,never submitted Assignment 3 and grade is under 70,trees 43%,
+s1025,Jonah Weiss,B,needs help,65.53,midterm 46% is under 50%,"arrays 18%, hashing 31%",
+s1044,Owen Aziz,B,needs help,66.13,midterm 0% is under 50%; never submitted Midterm and grade is under 70,,
+s1039,Isabel Popov,B,needs help,69.67,never submitted Quiz 2 and grade is under 70,"arrays 22%, big-o 25%",

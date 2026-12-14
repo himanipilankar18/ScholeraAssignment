@@ -1,0 +1,11 @@
+step10 checks
+
+[PASS] 49 graded students  ->  49
+[PASS] top 10 without test accounts has no test account
+[PASS] top 10 is sorted descending
+[PASS] section means recomputed from grades.csv
+[PASS] no section below MIN_GROUP is published
+[PASS] email contains no student name
+[PASS] private list has one row per graded student
+
+7 of 7 checks passed.

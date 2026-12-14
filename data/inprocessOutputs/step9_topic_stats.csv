@@ -1,0 +1,10 @@
+topic,questions,assessments,responses,earned,possible,pct,pct_without_test_accounts,verdict,verdict_without_test_accounts,pct_without_suspect_question,verdict_without_suspect_question
+recursion,6,2,283,519.0,839.0,61.85935637663886,60.273972602739725,STRUGGLING,STRUGGLING,61.85935637663886,STRUGGLING
+trees,4,2,192,466.0,672.0,69.3452380952381,69.09937888198758,STRUGGLING,STRUGGLING,78.125,watch
+heaps,1,1,48,76.0,96.0,79.16666666666667,78.26086956521739,not enough evidence,not enough evidence,79.16666666666667,not enough evidence
+arrays,4,3,193,420.0,530.0,79.24528301886792,78.34645669291339,watch,watch,79.24528301886792,watch
+stacks and queues,5,2,240,610.0,768.0,79.42708333333333,78.66847826086956,watch,watch,79.42708333333333,watch
+linked lists,6,2,284,684.0,856.0,79.90654205607477,79.51219512195122,watch,watch,79.90654205607477,watch
+hashing,5,2,244,519.0,632.0,82.12025316455696,81.35313531353135,ok,ok,82.12025316455696,ok
+big-o,4,2,196,328.0,392.0,83.6734693877551,82.97872340425532,ok,ok,83.6734693877551,ok
+sorting,0,0,0,0.0,0.0,,,not enough evidence,,,

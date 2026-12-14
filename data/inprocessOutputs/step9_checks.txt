@@ -1,0 +1,14 @@
+step9 checks
+
+[PASS] topic points add up to all graded quiz/midterm points  ->  3622 of 4785
+[PASS] every course topic is in the table  ->  9 topics
+[PASS] no topic with too little evidence got a verdict
+[PASS] item analysis covers every question that has graded answers  ->  35 questions
+[PASS] the suspect-key screen flags the question that the class-wide check flags  ->  quiz3_q4
+[PASS] pending submissions match grades.csv  ->  12 items
+[PASS] 'needs help' list equals the rule applied again from grades.csv  ->  8 students
+[PASS] everyone listed is an active (graded) student
+[PASS] no test-like account is on a help list
+[PASS] section counts add up to the graded students  ->  49
+
+10 of 10 checks passed.

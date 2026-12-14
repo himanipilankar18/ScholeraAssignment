@@ -1,0 +1,12 @@
+step8 checks
+
+[PASS] grade on the page equals grades.csv  ->  52.90
+[PASS] what-if function reproduces the current grade when nothing is added
+[PASS] every graded quiz/midterm question appears in the appendix exactly once  ->  35 rows, expected 35
+[PASS] topic table points add up to the appendix  ->  43 of 100
+[PASS] no topic with 0-1 questions received a verdict
+[PASS] every topic in the course is listed  ->  9 topics
+[PASS] 'waiting to be graded' matches grades.csv  ->  hw3
+[PASS] 'coming up' matches grades.csv  ->  quiz6, hw4
+
+8 of 8 checks passed.

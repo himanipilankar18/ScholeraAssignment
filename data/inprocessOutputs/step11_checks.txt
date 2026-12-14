@@ -1,0 +1,7 @@
+step11 checks
+
+[PASS] REPORT.md is 668 words (limit 1100, about two pages)
+[PASS] all 9 earlier check files report every check passing
+[PASS] 49 graded students quoted
+
+3 of 3 checks passed.

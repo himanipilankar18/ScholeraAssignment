@@ -1,0 +1,17 @@
+step7 checks
+
+[PASS] three explanations written  ->  s1004, s1012, s1007
+[PASS] s1004: grade re-derived from the printed weights and scores matches grades.csv  ->  73.2667 vs 73.2667
+[PASS] s1004: weights add up to 100%
+[PASS] s1004: each part's contribution adds up to the grade
+[PASS] s1004: explanation has at least one 'what shaped this grade' point  ->  6 points
+[PASS] s1012: grade re-derived from the printed weights and scores matches grades.csv  ->  72.7143 vs 72.7143
+[PASS] s1012: weights add up to 100%
+[PASS] s1012: each part's contribution adds up to the grade
+[PASS] s1012: explanation has at least one 'what shaped this grade' point  ->  6 points
+[PASS] s1007: grade re-derived from the printed weights and scores matches grades.csv  ->  87.2667 vs 87.2667
+[PASS] s1007: weights add up to 100%
+[PASS] s1007: each part's contribution adds up to the grade
+[PASS] s1007: explanation has at least one 'what shaped this grade' point  ->  3 points
+
+13 of 13 checks passed.
