@@ -1,5 +1,7 @@
 # REPORT: CS 115 gradebook (export 2026-11-20 12:00 UTC)
 
+Video link: [Google Drive Folder](https://drive.google.com/drive/folders/1NxfcptuIisLWGgjIhJpmEw0dLYjq3577?usp=sharing)
+
 Result: 49 grades in `grades.csv` (min 52.30, median 76.10, mean 76.90, max 99.40); the 3 dropped students have a blank grade. Rules and their basis ([Syllabus] or [My call]) are in `assumptions.md`; method in `plan.md`. Source data was never edited; every correction is in code.
 
 ## 1. Data problems and what each one changes
@@ -39,3 +41,4 @@ Result: 49 grades in `grades.csv` (min 52.30, median 76.10, mean 76.90, max 99.4
 - Get the `quiz3_q4` key confirmed and rerun.
 - Add one `run_all.py` so the whole pipeline reruns from a clean clone.
 - Add unit tests for the late-penalty and drop-lowest rules.
+

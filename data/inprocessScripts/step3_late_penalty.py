@@ -19,7 +19,7 @@ import pandas as pd
 
 from common import EXPORT, OUT_DIR, Checks, load_tables
 
-MAX_PENALTY_DAYS = 5            # 10% per day, capped at 50% = 5 days
+MAX_PENALTY_DAYS = 5      # 10% per day, capped at 50% = 5 days
 
 
 def apply_late_penalty(items):
