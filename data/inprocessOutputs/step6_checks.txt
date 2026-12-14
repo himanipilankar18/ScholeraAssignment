@@ -1,0 +1,23 @@
+step6 checks
+
+[PASS] baseline run reproduces grades.csv for all active students (to 1e-8)  ->  49 students, max difference 4.3e-09
+[PASS] baseline 2-decimal grades are identical to grades.csv
+[PASS] dropped students have no grade in the baseline
+[PASS] no regrade touches quiz3_q4 (so re-keying it cannot clash with a regrade)
+[PASS] regrades_summed: nobody outside the affected group moves  ->  5 moved of 6 who could
+[PASS] regrades_ignored: nobody outside the affected group moves  ->  5 moved of 6 who could
+[PASS] regrades_file_order: nobody outside the affected group moves  ->  1 moved of 6 who could
+[PASS] ungraded_item_zero: nobody outside the affected group moves  ->  12 moved of 12 who could
+[PASS] ungraded_item_zero: no grade goes up (direction sanity)
+[PASS] ungraded_question_zero: nobody outside the affected group moves  ->  12 moved of 12 who could
+[PASS] missing_excluded: nobody outside the affected group moves  ->  9 moved of 9 who could
+[PASS] no_late_penalty: nobody outside the affected group moves  ->  15 moved of 15 who could
+[PASS] no_late_penalty: no grade goes down (direction sanity)
+[PASS] key_flipped_to_C: nobody outside the affected group moves  ->  32 moved of 46 who could
+[PASS] key_both_accepted: nobody outside the affected group moves  ->  27 moved of 38 who could
+[PASS] key_both_accepted: no grade goes down (direction sanity)
+[PASS] no_quiz_drop: no grade goes up (direction sanity)
+[PASS] drop_before_penalty: no grade goes up (direction sanity)
+[PASS] test-account aggregate: class mean computed on 49 vs 47 students
+
+19 of 19 checks passed.

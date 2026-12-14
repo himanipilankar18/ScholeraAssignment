@@ -1,0 +1,12 @@
+scenario,issue,what_changes,n_changed,n_up,n_down,n_moved_1pt_or_more,max_increase,max_decrease,mean_change_of_those_changed,class_mean_change,biggest_movers,students_who_could_change,absorbed_no_change
+regrades_summed,D01,Regrades counted as extra answers (every row summed),5,5,0,3,2.4,0.0,1.68,0.171,s1004 +2.40; s1013 +2.40; s1036 +2.40,6,1
+regrades_ignored,D01,Regrades ignored (original grade kept),5,0,5,0,0.0,-0.6,-0.6,-0.061,s1039 -0.60; s1036 -0.60; s1004 -0.60,6,1
+regrades_file_order,D01,Last row in the file used instead of latest graded_at,1,0,1,0,0.0,-0.6,-0.6,-0.012,s1004 -0.60,6,5
+ungraded_item_zero,D03/D04,Ungraded items count as 0 (whole item),12,0,12,12,0.0,-27.11,-14.9,-3.65,s1001 -27.11; s1009 -26.47; s1027 -22.50,12,0
+ungraded_question_zero,D03/D04,Midterm counted with its ungraded question as 0; ungraded assignment as 0,12,1,11,10,0.99,-11.53,-6.3,-1.544,s1040 -11.53; s1019 -10.93; s1034 -9.20,12,0
+missing_excluded,D05,Missing work left out instead of counting as 0,9,9,0,9,28.34,0.0,9.93,1.824,s1044 +28.34; s1013 +16.80; s1020 +13.33,9,0
+no_late_penalty,D07,Late penalty switched off,15,15,0,13,6.0,0.0,2.2,0.673,s1034 +6.00; s1041 +4.50; s1008 +4.00,15,0
+key_flipped_to_C,D08,quiz3_q4 key changed from B to C,32,27,5,32,2.14,-2.14,1.07,0.7,s1001 +2.14; s1028 -2.14; s1012 +2.14,46,14
+key_both_accepted,D08,quiz3_q4 accepts B and C,27,27,0,27,2.14,0.0,1.57,0.866,s1001 +2.14; s1012 +2.14; s1009 +2.14,38,11
+no_quiz_drop,rule,Drop-lowest-quiz rule switched off,49,0,49,41,0.0,-6.43,-1.96,-1.96,s1012 -6.43; s1026 -5.10; s1033 -5.10,49,0
+drop_before_penalty,rule,Lowest quiz chosen by raw % (before late penalties),1,0,1,1,0.0,-1.5,-1.5,-0.031,s1004 -1.50,49,48

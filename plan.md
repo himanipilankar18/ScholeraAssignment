@@ -48,13 +48,13 @@ Run Phase A from the repo root: `python data/inprocessScripts/run_phase_a.py` (o
 
 | Step | Script | Output | Status |
 |---|---|---|---|
-| 0 Understand the data | `step0_preprocess.py` | `data_profile.md`, `data_issues.csv` (11 issues, D01-D11) | Done |
+| 0 Understand the data | `preprocess.py` | `data_profile.md`, `data_issues.csv` (11 issues, D01-D11) | Done |
 | 1 Write the rules | (by hand) | `assumptions.md` | Done |
 | 2 Item table | `step2_build_item_table.py` | `step2_items.csv` | Done, 13/13 checks |
 | 3 Late penalty | `step3_late_penalty.py` | `step3_items_with_penalty.csv`, `step3_late_items.csv` | Done, 12/12 checks |
 | 4 Grades | `step4_final_grades.py` | `step4_item_contributions.csv`, `grades.csv` | Done, 13/13 checks |
-| 5 Independent recompute | SQL on `gradebook.duckdb` | agreement report | Planned |
-| 6 Sensitivity runs | script | effect of each data issue | Planned |
+| 5 Independent recompute | `queries/step5_independent_recompute.sql` + `step5_sql_recompute.py` | `step5_sql_grades.csv`, `step5_sql_items.csv` | Done, 16/16 checks |
+| 6 Sensitivity runs | `step6_sensitivity.py` | scenario grades/deltas, summary, `step6_sensitivity_report.md` | Done, 19/19 checks |
 | 7-11 Writing | | the five markdown deliverables + problems list | Planned |
 
 ### Step 0: understand the data
@@ -91,20 +91,16 @@ Checks: lateness recomputed independently from raw timestamps for all 443 items;
 `grades.csv` has 52 rows and 28 columns: `student_id`, `grade` (2 dp), `grade_exact`, per-category earned/possible/percent/weight used, `dropped_quiz`, lists of counted / missing / ungraded / not-due items, `late_items`, `regrades_applied`, and plain-text `flags`. `step4_item_contributions.csv` gives every item's role and source IDs, so any grade traces back to rows.
 Result: 49 grades, min 52.30, median 76.10, mean 76.90, max 99.40. Checks: closure of points between the item table and `grades.csv`; weights sum to 100% for everyone; the 5 students with an ungraded midterm (s1001, s1009, s1012, s1027, s1028) get weights 3/7 and 4/7; s1044's missing midterm counts as 0 out of 50; grades equal an independent weighted-average recomputation.
 
-### Step 5 (planned): independent recompute
-Rebuild every grade in SQL on `gradebook.duckdb` without reusing the Python logic. Done when the two methods agree for all 49 students, or each difference is explained.
+### Step 5: independent recompute
+`queries/step5_independent_recompute.sql` rebuilds every grade from the raw tables, written from the syllabus text and sharing no code with steps 2-4. The wrapper opens `data/gradebook.duckdb` read-only (falls back to the CSVs) and compares with the Python outputs.
+Result: all 49 grades agree, and so do all 539 item statuses, roles, days late and points. The grade check uses a tolerance of 1e-8 because `grades.csv` can store `grade_exact` to 8 decimals: in the first run the Python column equalled the SQL value rounded to 8 decimals for all 49 students, so the strict 1e-9 check failed on storage precision, not on logic.
+What it cannot catch: a wrong reading of the syllabus, since both versions come from the same reader. Step 6 covers that.
 
-### Step 6 (planned): sensitivity and problems list
-Re-run with each issue toggled and report how many students move and by how much:
-
-| Issue | Toggle |
-|---|---|
-| D01 regrades as duplicate rows | sum all rows (double-count) vs latest |
-| D02 test-like accounts | class averages and ranking with vs without |
-| D03/D04 ungraded work | excluded vs counted as 0 |
-| D05 missing work | counted as 0 vs left out |
-| D08 `quiz3_q4` key | graded as keyed vs key = C |
-| Lateness | penalty on vs off |
+### Step 6: sensitivity and problems list
+The real Phase A functions are re-run with one change per scenario (regrade handling x3, ungraded as 0 x2, missing excluded, no late penalty, quiz3_q4 re-keyed x2, no quiz drop, drop before penalty). The baseline must reproduce `grades.csv` first.
+Checks: nobody outside an affected group moves in any scenario; direction sanity (for example, removing penalties never lowers a grade).
+Headline effects: summing regrade rows lifts 5 grades by up to 2.40; counting ungraded items as 0 would lower 12 grades by up to 27.11; leaving missing work out would raise 9 grades by up to 28.34; the late penalty matters for 15 grades (up to 6.00); re-keying `quiz3_q4` moves up to 32 grades by about 2.14; the two test-like accounts rank #1 and #2 and lift the class mean from 76.03 to 76.90.
+`step6_sensitivity_report.md` holds the draft problems list (brief item 6) with these numbers.
 
 ### Steps 7-11 (planned): writing
 - `explanations.md`: s1004 (4-day-late quiz that gets dropped, late assignment, regrade), s1012 (missing quiz 5 that is dropped, midterm waiting on grading), s1007 (to be traced from the data). Every number quoted from `step4_item_contributions.csv`.
@@ -124,6 +120,8 @@ Re-run with each issue toggled and report how many students move and by how much
 | Ungraded = left out, never 0; missing = 0 | Syllabus rules 3 and 4 | step 2 |
 | Penalty in whole tenths, not `0.1 * days` | Avoids float noise like 0.30000000000000004 | step 3 |
 | `quiz3_q4` graded as keyed, flagged | Cannot prove the key is wrong; only the professor can confirm | F1 |
+| Step 5/6 tolerance 1e-8 (not 1e-9) | `grades.csv` may store `grade_exact` to 8 decimals; evidence: Python value == SQL value rounded to 8 dp for all 49. The 2-decimal grade is still compared exactly | step 5, 6 |
+| Step 6 'could be affected' groups use graded students only | A first version counted dropped students' answers, inflating 'of 49 / of 40' to 'of 46 / of 38' | step 6 |
 
 ## 6. Open items
 - Definitions of "struggling" and "needs help" (to be written at the start of Step 9).

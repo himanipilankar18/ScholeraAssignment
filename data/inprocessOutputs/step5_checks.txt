@@ -1,0 +1,20 @@
+step5 checks
+
+[PASS] SQL grades exactly the active students (dropped students get none)  ->  49 SQL grades vs 49 active students
+[PASS] SQL item table has one row per active student x assessment  ->  539 rows
+[PASS] every final grade matches the Python grade to 1e-8 (grades.csv may store grade_exact to 8 decimals)  ->  21 of 49 bit-identical; max difference 4.29e-09
+[PASS] grades also agree when rounded to 2 decimals (what grades.csv shows)
+[PASS] quiz percentage agrees (including 'nothing counts' cases)  ->  0 students with no quiz items counting
+[PASS] assignment percentage agrees (including 'nothing counts' cases)  ->  0 students with no assignment items counting
+[PASS] midterm percentage agrees (including 'nothing counts' cases)  ->  5 students with no midterm items counting
+[PASS] quiz weight actually used agrees (rescaling)
+[PASS] assignment weight actually used agrees (rescaling)
+[PASS] midterm weight actually used agrees (rescaling)
+[PASS] item tables join one-to-one
+[PASS] every item has the same status (counts / missing_zero / ungraded_excluded / not_due)  ->  539 of 539; {'counts': 420, 'not_due': 98, 'ungraded_excluded': 12, 'missing_zero': 9}
+[PASS] every item has the same role (counted / dropped_lowest_quiz / excluded / not_due)  ->  539 of 539
+[PASS] points earned after penalty agree for every item  ->  539 of 539; 110 items have no points (left out / not due)
+[PASS] days late agree for every submitted item  ->  432 items compared
+[PASS] dropped-quiz choice agrees
+
+16 of 16 checks passed.
