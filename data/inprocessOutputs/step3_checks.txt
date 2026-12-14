@@ -1,0 +1,16 @@
+step3 checks
+
+[PASS] days_late matches an independent recomputation from raw timestamps (all submitted items)  ->  443 items compared
+[PASS] late items among current students  ->  19 (applied 17, not yet because ungraded 2)
+[PASS] late items by category  ->  {'assignment': 13, 'quiz': 6}
+[PASS] late items by days late  ->  {1: 12, 2: 2, 3: 4, 4: 1}
+[PASS] on-time items have zero penalty  ->  424 on-time items
+[PASS] boundary test on synthetic rows (on time, +1s, exactly 24h, 24h+1s, 6 days, floor at 0)  ->  all 6 cases correct
+[PASS] penalty never exceeds 50% of points_possible
+[PASS] adjusted_score is between 0 and raw_score
+[PASS] penalty is exactly 10% x days x points_possible
+[PASS] items where the floor at 0 mattered  ->  0
+[PASS] every counting item has an adjusted_score  ->  429 items
+[PASS] non-counting items have no adjusted_score
+
+12 of 12 checks passed.

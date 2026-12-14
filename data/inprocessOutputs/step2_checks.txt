@@ -1,0 +1,17 @@
+step2 checks
+
+[PASS] one row per account x assessment  ->  572 rows = 52 x 11
+[PASS] no duplicate (student, assessment)
+[PASS] every raw sitting and submission appears exactly once  ->  443 rows with source IDs = 297 sittings + 146 submissions
+[PASS] every raw response_id / submission_id is accounted for (used or superseded)  ->  1877 of 1877
+[PASS] missing_zero equals (due, active, nothing submitted) recomputed from raw  ->  9 vs 9
+[PASS] ungraded_excluded equals sittings/submissions with a blank score (active)  ->  12 vs 5 + 7
+[PASS] not_due = active students x not-yet-due assessments  ->  98
+[PASS] dropped_student rows = dropped accounts x all assessments
+[PASS] no submission exists for a not-yet-due assessment
+[PASS] quiz/midterm raw scores = (sum of all graded rows - old regrade scores)  ->  292 items compared, max difference 0.0
+[PASS] regrade resolution matches regrades.new_score and regraded_at  ->  6 of 6
+[PASS] counted raw scores lie within 0..points_possible
+[PASS] raw_score is blank for ungraded / not_due items
+
+13 of 13 checks passed.

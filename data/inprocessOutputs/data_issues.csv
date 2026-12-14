@@ -1,0 +1,12 @@
+issue_id,table,description,rows_affected,handling,effect_to_measure
+D01,responses,"Regrades are stored as an extra response row for the same (student, question); file order is not chronological.",6 pairs / 12 rows; 6 students,Keep the graded row with the latest graded_at (assumption B2). Summing all rows overstates midterms.,Step 6: double-count vs correct
+D02,students/enrollments,Two accounts look like test/staff accounts (off-domain email; perfect assignments at exactly 23:59:00) but are enrolled as active students.,"2 accounts: s9001, s9002",Graded like everyone else and flagged is_test_account (A2). Class-level numbers shown with and without them.,Step 6: class averages and ranking with vs without
+D03,responses,Midterm Q9 (written) has no score for some sittings.,"5 students: s1001, s1009, s1012, s1027, s1028",Whole midterm excluded; weights rescaled (D2).,Step 6: excluded vs counted as 0
+D04,assignment_submissions,Assignment 3 submissions with no score.,"7 students: s1013, s1018, s1019, s1024, s1034, s1040, s1041","Excluded, not 0 (D2).",Step 6: excluded vs counted as 0
+D05,responses/submissions,Work due before the export with no submission.,"9 items: s1005/hw3, s1012/quiz5, s1013/hw2, s1020/hw1, s1022/hw3, s1026/quiz2, s1033/quiz3, s1039/quiz2, s1044/midterm",Counts as 0 (D1); a missing quiz can be the dropped quiz (E1).,Step 6: 0 vs excluded
+D06,enrollments,Dropped students still have submitted work (all before their drop dates).,"3 students: s1100, s1101, s1102",No grade (A1); not in section averages.,n/a (blank grade)
+D07,submissions,Late submissions (quizzes and assignments); the 50% cap is never reached.,19 items; max 4 days late,Penalty per syllabus (C1-C4).,Step 3: per-item penalty
+D08,questions,Answer key looks wrong: quiz3_q4 key=B but C chosen by 79%,1 question(s),Graded as keyed; flagged to professor (F1).,Step 6: key flipped sensitivity
+D09,assessments,Assessments not yet due at export; no submissions exist.,"quiz6, hw4",Not counted (D3); shown as 'coming up'.,n/a
+D10,enrollments,"Section C is tiny, so its average could identify students.",3 students,Flagged in the reply to the professor.,n/a
+D11,questions,Thin topic evidence: topics with few graded questions as of export.,heaps: 1 graded question(s); sorting: 0 graded question(s),Topic claims for these are hedged in the student and professor pages.,n/a

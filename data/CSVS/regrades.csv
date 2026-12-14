@@ -1,0 +1,7 @@
+regrade_id,student_id,question_id,old_score,new_score,requested_at,regraded_at,reason
+rg001,s1039,midterm_q7,1,2,2026-11-02 16:00:00,2026-11-03 16:00:00,Partial credit missed on part (b)
+rg002,s1036,midterm_q8,4,5,2026-11-02 16:00:00,2026-11-03 16:00:00,Partial credit missed on part (b)
+rg003,s1013,midterm_q8,4,5,2026-11-02 16:00:00,2026-11-03 16:00:00,Partial credit missed on part (b)
+rg004,s1028,midterm_q10,4,5,2026-11-02 16:00:00,2026-11-03 16:00:00,Partial credit missed on part (b)
+rg005,s1011,midterm_q9,1,2,2026-11-02 16:00:00,2026-11-03 16:00:00,Partial credit missed on part (b)
+rg006,s1004,midterm_q7,4,5,2026-11-03 14:30:00,2026-11-04 14:30:00,"Answer was correct, rubric misapplied"

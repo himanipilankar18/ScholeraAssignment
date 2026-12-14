@@ -1,0 +1,12 @@
+assessment_id,title,category,due_at,points_possible
+quiz1,Quiz 1: Big-O and arrays,quiz,2026-09-11 23:59:00,10
+hw1,Assignment 1: Dynamic array,assignment,2026-09-18 23:59:00,100
+quiz2,Quiz 2: Linked lists,quiz,2026-09-25 23:59:00,10
+quiz3,"Quiz 3: Stacks, queues, trees",quiz,2026-10-09 23:59:00,10
+hw2,Assignment 2: Linked list,assignment,2026-10-16 23:59:00,100
+midterm,Midterm,midterm,2026-10-23 23:59:00,50
+quiz4,Quiz 4: Hashing,quiz,2026-10-30 23:59:00,10
+hw3,Assignment 3: Hash map,assignment,2026-11-06 23:59:00,100
+quiz5,Quiz 5: Recursion,quiz,2026-11-13 23:59:00,10
+quiz6,Quiz 6: Heaps and sorting,quiz,2026-11-27 23:59:00,10
+hw4,Assignment 4: Binary search tree,assignment,2026-12-04 23:59:00,100

@@ -11,8 +11,8 @@ Legend: **[Syllabus]** = stated in the syllabus. **[My call]** = the syllabus is
 | # | Rule | Basis |
 |---|---|---|
 | A1 | Students with `status = dropped` (s1100, s1101, s1102) get a **blank** grade, not 0. | [Syllabus] |
-| A2 | `s9001` (Test Student) and `s9002` (Sandbox TA) are **excluded**: no grade, not in rankings, not in section averages. Both have `@scholera-inc.com` emails (everyone else is `@students.northfield.edu`), and s9002's assignments are all 100 and submitted at exactly 23:59:00. | [My call]. Sensitivity: rerun with them included. |
-| A3 | That leaves **47 graded students**: 24 in A, 20 in B, 3 in C. | Derived |
+| A2 | `s9001` (Test Student) and `s9002` (Sandbox TA) are **active students with real submissions, so they are graded like everyone else**.But They are *flagged* (`is_test_account = true`, from their `@scholera-inc.com` email) and the evidence is kept in the issue register (D02), but nothing is excluded. Their effect on class-level numbers (section averages, rankings) is measured in the sensitivity step. | [Syllabus] (only dropped students are ungraded); flag is [My call] |
+| A3 | That gives **49 graded students**: 25 in A, 21 in B, 3 in C. | Derived |
 
 ## B. Scoring an item
 

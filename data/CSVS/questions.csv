@@ -1,0 +1,41 @@
+question_id,assessment_id,number,topic,kind,points,answer_key
+quiz1_q1,quiz1,1,big-o,multiple_choice,2,C
+quiz1_q2,quiz1,2,big-o,multiple_choice,2,B
+quiz1_q3,quiz1,3,arrays,multiple_choice,2,A
+quiz1_q4,quiz1,4,arrays,multiple_choice,2,A
+quiz1_q5,quiz1,5,big-o,multiple_choice,2,C
+quiz2_q1,quiz2,1,linked lists,multiple_choice,2,C
+quiz2_q2,quiz2,2,linked lists,multiple_choice,2,C
+quiz2_q3,quiz2,3,linked lists,multiple_choice,2,C
+quiz2_q4,quiz2,4,linked lists,multiple_choice,2,D
+quiz2_q5,quiz2,5,arrays,multiple_choice,2,A
+quiz3_q1,quiz3,1,stacks and queues,multiple_choice,2,B
+quiz3_q2,quiz3,2,stacks and queues,multiple_choice,2,B
+quiz3_q3,quiz3,3,stacks and queues,multiple_choice,2,A
+quiz3_q4,quiz3,4,trees,multiple_choice,2,B
+quiz3_q5,quiz3,5,trees,multiple_choice,2,B
+quiz4_q1,quiz4,1,hashing,multiple_choice,2,D
+quiz4_q2,quiz4,2,hashing,multiple_choice,2,B
+quiz4_q3,quiz4,3,hashing,multiple_choice,2,B
+quiz4_q4,quiz4,4,hashing,multiple_choice,2,B
+quiz4_q5,quiz4,5,big-o,multiple_choice,2,B
+quiz5_q1,quiz5,1,recursion,multiple_choice,2,B
+quiz5_q2,quiz5,2,recursion,multiple_choice,2,B
+quiz5_q3,quiz5,3,recursion,multiple_choice,2,D
+quiz5_q4,quiz5,4,recursion,multiple_choice,2,A
+quiz5_q5,quiz5,5,heaps,multiple_choice,2,B
+quiz6_q1,quiz6,1,heaps,multiple_choice,2,C
+quiz6_q2,quiz6,2,sorting,multiple_choice,2,B
+quiz6_q3,quiz6,3,sorting,multiple_choice,2,C
+quiz6_q4,quiz6,4,sorting,multiple_choice,2,B
+quiz6_q5,quiz6,5,heaps,multiple_choice,2,C
+midterm_q1,midterm,1,arrays,multiple_choice,5,D
+midterm_q2,midterm,2,linked lists,multiple_choice,5,C
+midterm_q3,midterm,3,stacks and queues,multiple_choice,5,B
+midterm_q4,midterm,4,trees,multiple_choice,5,D
+midterm_q5,midterm,5,hashing,multiple_choice,5,C
+midterm_q6,midterm,6,recursion,multiple_choice,5,B
+midterm_q7,midterm,7,linked lists,written,5,
+midterm_q8,midterm,8,trees,written,5,
+midterm_q9,midterm,9,recursion,written,5,
+midterm_q10,midterm,10,stacks and queues,written,5,

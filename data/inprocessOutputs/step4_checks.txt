@@ -1,0 +1,17 @@
+step4 checks
+
+[PASS] one grades row per account  ->  52 rows
+[PASS] every active student has a grade  ->  49 graded
+[PASS] every dropped student has a blank grade  ->  3 blank: s1100, s1101, s1102
+[PASS] grades lie between 0 and 100  ->  min 52.30, max 99.40, mean 76.90
+[PASS] weights actually used add up to 100% for every graded student
+[PASS] exactly one quiz dropped when a student has 2+ counting quizzes  ->  49 students had a quiz dropped; 3 had fewer than 2
+[PASS] students with an ungraded midterm: midterm left out, weights 3/7 quizzes + 4/7 assignments  ->  5 students: s1001, s1009, s1012, s1027, s1028
+[PASS] a missing midterm counts as 0 out of 50 (not skipped)  ->  s1044
+[PASS] quiz: earned points in grades.csv equal the item table  ->  1566
+[PASS] assignment: earned points in grades.csv equal the item table  ->  10774
+[PASS] midterm: earned points in grades.csv equal the item table  ->  1630
+[PASS] grades equal an independent weighted-average recomputation  ->  max difference 2.84e-14
+[PASS] grade is rounded from grade_exact to 2 decimals
+
+13 of 13 checks passed.

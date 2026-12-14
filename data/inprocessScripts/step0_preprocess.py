@@ -4,15 +4,16 @@ Reads the raw CSVs (read-only), runs integrity checks, and writes
   data_profile.md   - what the data is and which checks passed
   data_issues.csv   - register of every data problem found, with an ID
 
-Every number in the output is computed ; nothing is typed by hand.
+Every number in the output is computed here; nothing is typed by hand.
 """
 import os
 import re
 import math
 import pandas as pd
 
-DATA = os.environ.get("GB_DATA", "/mnt/user-data/uploads")
-OUT = os.environ.get("GB_OUT", "/mnt/user-data/outputs")
+DATA = os.environ.get("GB_DATA", r"D:\scholera assignment\data-engineering-take-home\data\CSVS")
+OUT = os.environ.get("GB_OUT", r"D:\scholera assignment\data-engineering-take-home\data\inprocessOutputs")
+os.makedirs(OUT, exist_ok=True)   # the script writes here, so make sure it exists
 EXPORT = pd.Timestamp("2026-11-20 12:00:00")
 TS = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")
 NAMES = ["students", "enrollments", "assessments", "questions",
@@ -112,7 +113,7 @@ chk("Regrades", "INFO: file order is unreliable (regraded row is not always last
 # ---------- 7. population ----------
 test = s[s.email.str.endswith("@scholera-inc.com")].student_id.tolist()
 dropped = e[e.status == "dropped"].student_id.tolist()
-pop = e[(e.status == "active") & ~e.student_id.isin(test)]
+pop = e[e.status == "active"]   # A1: all active students are graded (A2: test-like accounts included, flagged)
 sec = pop.section.value_counts().sort_index().to_dict()
 
 # ---------- 8. work status preview ----------
@@ -145,7 +146,7 @@ all_topics = sorted(q.topic.unique())
 tm = len(dup)
 issues = [
     ("D01", "responses", "Regrades are stored as an extra response row for the same (student, question); file order is not chronological.", f"{len(dp)} pairs / {tm} rows; {len(set(dp.index))} students", "Keep the graded row with the latest graded_at (assumption B2). Summing all rows overstates midterms.", "Step 6: double-count vs correct"),
-    ("D02", "students/enrollments", "Test accounts enrolled as active students (off-domain email; perfect assignments at exactly 23:59:00).", f"{len(test)} accounts: {', '.join(test)}", "Excluded from grades, rankings, section averages (A2).", "Step 6: averages with vs without"),
+    ("D02", "students/enrollments", "Two accounts look like test/staff accounts (off-domain email; perfect assignments at exactly 23:59:00) but are enrolled as active students.", f"{len(test)} accounts: {', '.join(test)}", "Graded like everyone else and flagged is_test_account (A2). Class-level numbers shown with and without them.", "Step 6: class averages and ranking with vs without"),
     ("D03", "responses", "Midterm Q9 (written) has no score for some sittings.", f"{int((ung_r.assessment_id == 'midterm').sum())} students: {', '.join(ung_r[ung_r.assessment_id == 'midterm'].student_id)}", "Whole midterm excluded; weights rescaled (D2).", "Step 6: excluded vs counted as 0"),
     ("D04", "assignment_submissions", "Assignment 3 submissions with no score.", f"{len(ung_h)} students: {', '.join(ung_h.student_id)}", "Excluded, not 0 (D2).", "Step 6: excluded vs counted as 0"),
     ("D05", "responses/submissions", "Work due before the export with no submission.", f"{len(missing)} items: " + ", ".join(f"{st}/{x}" for st, x in missing), "Counts as 0 (D1); a missing quiz can be the dropped quiz (E1).", "Step 6: 0 vs excluded"),
@@ -172,7 +173,7 @@ L += ["", f"Timeline: {len(due)} assessments are due before the export ({', '.jo
       "## 2. Who gets graded", "",
       f"- {len(s)} accounts: {len(e)} enrollments ({(e.status=='active').sum()} active, {len(dropped)} dropped).",
       f"- Dropped (no grade): {', '.join(dropped)}.",
-      f"- Test accounts removed: {', '.join(test)}.",
+      f"- Test-like accounts (flagged `is_test_account`, still graded): {', '.join(test)}.",
       f"- **Graded population: {len(pop)}** (Section A {sec.get('A')}, B {sec.get('B')}, C {sec.get('C')}).", "",
       "## 3. Integrity checks", "", "| Group | Check | Result | |", "|---|---|---|---|"]
 for grp, nm, res, ok in checks: L.append(f"| {grp} | {nm} | {res} | {'PASS' if ok else '**FLAG**'} |")
@@ -182,7 +183,7 @@ L += ["", f"{npass} of {len(checks)} checks pass; the {len(checks)-npass} flagge
       "| Derived view | How | Used for |", "|---|---|---|",
       "| Resolved responses | one row per (student, question); latest `graded_at` wins (B2) | item scores |",
       "| Sittings | responses grouped by (student, quiz/midterm); one shared `submitted_at` | lateness |",
-      "| Population | active, minus test accounts (A1, A2) | who gets a grade |",
+      "| Population | all active students; test-like accounts flagged, not removed (A1, A2) | who gets a grade |",
       "| Item table (`items.csv`) | population x assessments, with status and source IDs | all grading steps |", "",
       "Preprocessing never changes, deletes or re-grades a source row.", "",
       "## 5. Data issue register", "", "Full detail in `data_issues.csv`. Each issue has an ID that later steps cite.", "",

@@ -1,0 +1,20 @@
+student_id,name,assessment_id,category,due_at,submitted_at,days_late,status,raw_score,penalty_pct,penalty_points,adjusted_score,penalty_note
+s1002,Kwame Menon,hw2,assignment,2026-10-16 23:59:00,2026-10-17 02:47:06,1.0,counts,82.0,0.1,10.0,72.0,applied
+s1003,Zara Byrne,hw2,assignment,2026-10-16 23:59:00,2026-10-17 18:38:15,1.0,counts,87.0,0.1,10.0,77.0,applied
+s1004,Kai Ramirez,quiz3,quiz,2026-10-09 23:59:00,2026-10-13 02:34:47,4.0,counts,10.0,0.4,4.0,6.0,applied
+s1004,Kai Ramirez,hw2,assignment,2026-10-16 23:59:00,2026-10-17 06:44:25,1.0,counts,64.0,0.1,10.0,54.0,applied
+s1008,Yuki Khan,hw2,assignment,2026-10-16 23:59:00,2026-10-19 17:38:59,3.0,counts,82.0,0.3,30.0,52.0,applied
+s1009,Mateo Kim,quiz4,quiz,2026-10-30 23:59:00,2026-11-01 17:05:41,2.0,counts,10.0,0.2,2.0,8.0,applied
+s1013,Nia Haddad,quiz1,quiz,2026-09-11 23:59:00,2026-09-12 08:00:33,1.0,counts,10.0,0.1,1.0,9.0,applied
+s1017,Ama Silva,hw2,assignment,2026-10-16 23:59:00,2026-10-17 13:00:41,1.0,counts,64.0,0.1,10.0,54.0,applied
+s1020,Ivan Nair,quiz4,quiz,2026-10-30 23:59:00,2026-10-31 08:42:56,1.0,counts,10.0,0.1,1.0,9.0,applied
+s1022,Arjun Reid,hw2,assignment,2026-10-16 23:59:00,2026-10-17 04:20:43,1.0,counts,64.0,0.1,10.0,54.0,applied
+s1025,Jonah Weiss,hw1,assignment,2026-09-18 23:59:00,2026-09-19 13:43:20,1.0,counts,73.0,0.1,10.0,63.0,applied
+s1029,Nora Bello,hw3,assignment,2026-11-06 23:59:00,2026-11-07 10:53:58,1.0,counts,84.0,0.1,10.0,74.0,applied
+s1031,Chloe Novak,hw3,assignment,2026-11-06 23:59:00,2026-11-07 11:04:52,1.0,counts,100.0,0.1,10.0,90.0,applied
+s1034,Ana Duarte,hw1,assignment,2026-09-18 23:59:00,2026-09-21 02:25:20,3.0,counts,76.0,0.3,30.0,46.0,applied
+s1034,Ana Duarte,hw3,assignment,2026-11-06 23:59:00,2026-11-07 17:30:38,1.0,ungraded_excluded,,,,,not yet (item ungraded)
+s1035,Marcus Garcia,hw3,assignment,2026-11-06 23:59:00,2026-11-08 08:45:40,2.0,counts,92.0,0.2,20.0,72.0,applied
+s1041,Sara Ito,quiz1,quiz,2026-09-11 23:59:00,2026-09-14 09:07:01,3.0,counts,8.0,0.3,3.0,5.0,applied
+s1041,Sara Ito,quiz2,quiz,2026-09-25 23:59:00,2026-09-28 06:24:33,3.0,counts,8.0,0.3,3.0,5.0,applied
+s1041,Sara Ito,hw3,assignment,2026-11-06 23:59:00,2026-11-07 08:33:45,1.0,ungraded_excluded,,,,,not yet (item ungraded)
